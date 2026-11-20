@@ -42,8 +42,8 @@ is idempotent: re-running must skip what's already configured.
   config has no override). `.shellcheckrc` enables
   `external-sources=true`, disables SC1091/2328/2327.
 - Verification: `pre-commit run --all-files` (shellcheck, shfmt,
-  stylua, hadolint, markdownlint; see `.pre-commit-config.yaml`). No
-  tests, no CI.
+  stylua, hadolint, markdownlint; see `.pre-commit-config.yaml`). Also
+  run checks in the changed programs' `tests/` directories. No CI.
 - `git/remove.sh` deliberately does NOT touch `~/.gitconfig`.
 
 ## Non-obvious gotchas
