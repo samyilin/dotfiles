@@ -65,7 +65,7 @@ fi
 if has rg; then
   export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 fi
-if has fastfetch; then
+if [ -t 1 ] && has fastfetch; then
   fastfetch
 fi
 alias ls='ls --color=auto'
