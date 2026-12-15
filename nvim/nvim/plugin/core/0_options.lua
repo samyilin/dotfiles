@@ -1,6 +1,7 @@
 -- Most of the options are set in .vimrc
 vim.o.confirm = true
--- clipboard is set in .vimrc (SSH-aware)
+-- ui2-only items of 'messagesopt'. maxheight default is already 50.
+vim.opt.messagesopt:append('timeout:5000')
 -- Diagnostic with virtual text.
 vim.diagnostic.config({ virtual_text = true })
 -- fold options

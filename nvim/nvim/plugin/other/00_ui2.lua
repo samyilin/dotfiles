@@ -19,7 +19,6 @@ Config.now(function()
         echo = 'msg',
         echomsg = 'msg',
         echoerr = 'pager',
-        completion = 'cmd',
         list_cmd = 'pager',
         lua_error = 'pager',
         lua_print = 'msg',
@@ -38,15 +37,11 @@ Config.now(function()
         wmsg = 'msg',
         typed_cmd = 'cmd',
       },
-      cmd = {
-        height = 0.5,
-      },
       dialog = {
         height = 0.5,
       },
       msg = {
         height = 0.3,
-        timeout = 5000,
       },
       pager = {
         height = 0.5,
@@ -72,8 +67,9 @@ Config.now(function()
   local ui2 = require('vim._core.ui2')
   local msgs = require('vim._core.ui2.messages')
   local orig_set_pos = msgs.set_pos
-  msgs.set_pos = function(tgt)
-    orig_set_pos(tgt)
+  -- 0.13 passes focus so g< / :messages enter the pager.
+  msgs.set_pos = function(tgt, focus)
+    orig_set_pos(tgt, focus)
     if
       (tgt == 'msg' or tgt == nil) and vim.api.nvim_win_is_valid(ui2.wins.msg)
     then
