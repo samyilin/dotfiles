@@ -15,6 +15,10 @@ is idempotent: re-running must skip what's already configured.
   - `requires_any` — at least one listed command must exist
   - `depends` — other setup folders to run first (e.g.
     `nvim/depends` = `vim`)
+  - `app` — GUI app with no command. A line `Foo` is installed
+    when `/Applications/Foo.app` or `~/Applications/Foo.app`
+    exists. Checked only if the folder name is not a command
+    and `requires_any` is absent.
 - The driver passes the default-mode flag as `$1` to each folder's
   `setup.sh`: `0` = interactive, `1` = non-interactive. Prompting
   scripts (`git/`, `ssh/`) gate on `[ "$1" -eq 0 ]` and skip entirely
@@ -61,3 +65,7 @@ is idempotent: re-running must skip what's already configured.
   (gitignored). `requires_any` = difft or delta.
 - Docker images (per-distro `Dockerfile.*`) run `./setup.sh -d`; they're
   how `-d` mode is exercised.
+- `tinycast/` links `settings.json`, then sets
+  `settingsFileEnabled` on `com.abueammar.tinycast` so the next
+  launch imports the file. If the app is running and the flag is
+  off, setup quits it first; a running app writes false back.

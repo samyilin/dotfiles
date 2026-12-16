@@ -38,6 +38,21 @@ setup() {
         printf "\nQuitting.\n"
         return 1
       fi
+    elif [ -f "$dir/$1/app" ]; then
+      found_app=0
+      while IFS= read -r app_name; do
+        if [ -d "/Applications/${app_name}.app" ] ||
+          [ -d "$HOME/Applications/${app_name}.app" ]; then
+          found_app=1
+          break
+        fi
+      done <"$dir/$1/app"
+      if [ "$found_app" -eq 0 ]; then
+        printf "%s requires one of these apps: " "$1"
+        tr '\n' ' ' <"$dir/$1/app"
+        printf "\nQuitting.\n"
+        return 1
+      fi
     else
       printf "%s is not installed in your system, quitting.\n" "$1"
       return 1
