@@ -10,6 +10,7 @@ lazygit/lazygit/config.yml
 *.bak
 nvim/neovim
 lazygit/lazygit/state.yml
+lazygit/lazygit/state.yml.lock
 emacs/.emacs.d/*
 !emacs/.emacs.d/init.el
 !emacs/.emacs.d/early-init.el
