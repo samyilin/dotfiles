@@ -1,7 +1,7 @@
 Config.now(function()
-  -- TODO: Check _ui2 behavior after Neovim release (experimental API).
-  -- Verify all 4 notification classes (A: vim.notify, B: opts, C: plugins, D: native)
-  -- still work correctly. Mark this TODO complete when _ui2 is stable/no longer experimental.
+  -- TODO: _ui2 is still experimental. No fix needed for now.
+  -- Re-check all 4 notification classes (A: vim.notify, B: opts, C: plugins, D: native)
+  -- when it stabilizes. Mark this TODO complete only then.
   -- Experimental UI2: floating cmdline and messages.
   -- cmdheight=0 paints the statusline into Rex's bottom padding.
   vim.o.cmdheight = 1
